@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Produtividade Diária</title>
+    <link rel="stylesheet" href="style.css?v=2" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+  </head>
+
+  <body>
+    <div id="minhaSidebar" class="sidebar">
+      <div class="sidebar-header">
+        <a
+          href="javascript:void(0)"
+          onclick="toggleSidebar()"
+          class="btn-toggle"
+        >
+          <span class="material-symbols-outlined icone-toggle">menu</span>
+        </a>
+        <span class="sidebar-title">E-motors</span>
+      </div>
+
+      <a
+        href="#"
+        id="link-telaDashboard"
+        class="menu-link ativo"
+        onclick="mudarTela('telaDashboard')"
+      >
+        <span class="material-symbols-outlined icone">grid_view</span>
+        <span class="texto-menu">Dashboard</span>
+      </a>
+
+      <a
+        href="#"
+        id="link-telaModelos"
+        class="menu-link"
+        onclick="mudarTela('telaModelos')"
+      >
+        <span class="material-symbols-outlined icone">two_wheeler</span>
+        <span class="texto-menu">Resumo de Modelos</span>
+      </a>
+    </div>
+
+    <div class="container">
+      <div class="header">
+        <div style="display: flex; align-items: left; gap: 15px">
+          <h1 id="mes">JANEIRO 2026</h1>
+        </div>
+
+        <img src="./Jabil.png" alt="" />
+
+        <div class="totais-cabecalho">
+
+  <!-- TOTAL REAL -->
+  <div class="total">
+    <span>Total Real</span>
+
+    <strong id="totalGeral">
+      0 / 0
+    </strong>
+
+    <h2 class="textoPadrao">
+      Esperado:
+      <span id="totalPercentualEsperado">0.0%</span>
+    </h2>
+
+    <h2 class="textoPadrao">
+      Atual:
+      <span id="totalPercentual">0.0%</span>
+    </h2>
+
+    <h2 class="textoPadrao">
+      Backlog:
+      <span id="valorBacklog">0</span>
+    </h2>
+  </div>
+
+
+  <!-- TOTAL PROMETIDO -->
+  <div
+    class="total total-prometido"
+    onclick="abrirModalMetaMensal()"
+    title="Clique para definir a meta mensal"
+  >
+
+    <span>Total Prometido ✎</span>
+
+    <strong id="totalGeralPrometido">
+      0 / 0
+    </strong>
+
+    <h2 class="textoPadrao">
+      Esperado:
+      <span id="totalPercentualEsperadoPrometido">
+        0.0%
+      </span>
+    </h2>
+
+    <h2 class="textoPadrao">
+      Atual:
+      <span id="totalPercentualPrometido">
+        0.0%
+      </span>
+    </h2>
+
+    <h2 class="textoPadrao">
+      Backlog:
+      <span id="valorBacklogPrometido">
+        0
+      </span>
+    </h2>
+
+  </div>
+
+</div>
+      </div>
+
+      <div id="telaDashboard">
+        <div class="resumo-dias-mes">
+          <div class="tag-dia util">Dias Úteis: <b id="qtdUteis">0</b></div>
+          <div class="tag-dia sabado">Sábados: <b id="qtdSabados">0</b></div>
+          <div class="tag-dia feriado">Feriados: <b id="qtdFeriados">0</b></div>
+        </div>
+        <div class="calendar" id="calendar"></div>
+        <div class="horaDeAtualizacao">
+          <h2 id="ultimaAtualizacao">Ultima Atualização:</h2>
+        </div>
+      </div>
+
+      <div id="telaModelos" style="display: none">
+        <div class="kpi-container">
+          <div class="kpi-card">
+            <div class="kpi-info">
+              <span class="kpi-titulo">Média Diária</span>
+              <strong class="kpi-valor" id="kpiMediaDiaria">0</strong>
+            </div>
+            <div class="kpi-icone-bg">
+              <span class="material-symbols-outlined">query_stats</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-info">
+              <span class="kpi-titulo">Dias na Meta</span>
+              <strong class="kpi-valor" id="kpiDiasMeta">0</strong>
+            </div>
+            <div class="kpi-icone-bg">
+              <span class="material-symbols-outlined">task_alt</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-info">
+              <span class="kpi-titulo">Melhor Dia do Mês</span>
+              <strong class="kpi-valor" id="kpiMelhorDia">-</strong>
+            </div>
+            <div class="kpi-icone-bg">
+              <span class="material-symbols-outlined">workspace_premium</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bi-layout-middle">
+          <div class="bi-lista-modelos">
+            <h3
+              style="
+                margin-top: 0;
+                margin-bottom: 10px;
+                color: #003865;
+                border-bottom: 2px solid #f0f0f0;
+                padding-bottom: 10px;
+              "
+            >
+              Produção por Modelo
+            </h3>
+
+            <div id="listaFiltroModelos"></div>
+          </div>
+          <div class="bi-grafico-pizza">
+            <canvas id="graficoPizza"></canvas>
+          </div>
+        </div>
+
+        <div class="bi-layout-bottom">
+          <h3
+            id="tituloGraficoLinha"
+            style="
+              margin-top: 0;
+              margin-bottom: 10px;
+              color: #003865;
+              border-bottom: 2px solid #f0f0f0;
+              padding-bottom: 10px;
+            "
+          >
+            Produção Diária: Todos os Modelos
+          </h3>
+
+          <div class="canvas-container">
+            <canvas id="graficoLinha"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="modalEdicao" class="modal-oculto">
+      <div class="modal-conteudo">
+        <div class="modal-cabecalho">
+          <h2 id="tituloModalDia">Editar Dia</h2>
+          <span class="botao-fechar" onclick="fecharModal()">&times;</span>
+        </div>
+
+        <input type="hidden" id="diaEditadoAtual" />
+
+        <div class="grupo-input grupo-feriado">
+          <label>
+            <input type="checkbox" id="checkFeriado" />
+            Feriado
+          </label>
+        </div>
+        <div class="grupo-input grupo-replanejamento">
+            <label>
+                <input type="checkbox" id="checkReplanejarDiferenca" />
+                Replanejar Diferença
+            </label>
+        </div>
+
+        <div class="sessao-modelos">
+          <h3>Planejamento e Produção por Modelo</h3>
+
+          <div class="cabecalho-modelos">
+            <span>Modelo</span>
+            <span>Meta</span>
+            <span>Produzido</span>
+            <span></span>
+          </div>
+
+          <div id="containerModelos"></div>
+
+          <button class="botao-adicionar" onclick="adicionarLinhaModelo()">
+            + Adicionar Modelo
+          </button>
+
+          <div class="resumo-modal">
+
+    <div>
+        <span>Meta Total</span>
+        <strong id="metaTotalModal">0</strong>
+    </div>
+
+    <div>
+        <span>Produzido Total</span>
+        <strong id="produzidoTotalModal">0</strong>
+    </div>
+
+    <div>
+        <span>Resultado</span>
+        <strong id="percentualModal">0%</strong>
+    </div>
+
+    <div>
+        <span>Saldo</span>
+        <strong id="saldoModal">0</strong>
+    </div>
+
+</div>
+        </div>
+
+        <div class="modal-rodape">
+          <button class="botao-cancelar" onclick="fecharModal()">
+            Cancelar
+          </button>
+          <button class="botao-salvar" onclick="salvarDadosModal()">
+            Salvar Alterações
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- MODAL META MENSAL PROMETIDA -->
+<div id="modalMetaMensal" class="modal-oculto">
+
+  <div class="modal-conteudo">
+
+    <div class="modal-cabecalho">
+
+      <h2>Meta Mensal Prometida</h2>
+
+      <span
+        class="botao-fechar"
+        onclick="fecharModalMetaMensal()"
+      >
+        &times;
+      </span>
+
+    </div>
+
+
+    <div class="grupo-input">
+
+      <label for="inputMetaMensalPrometida">
+        Meta mensal:
+      </label>
+
+      <input
+        type="number"
+        id="inputMetaMensalPrometida"
+        min="0"
+        placeholder="Ex: 14000"
+      >
+
+    </div>
+
+
+    <div class="modal-rodape">
+
+      <button
+        class="botao-cancelar"
+        onclick="fecharModalMetaMensal()"
+      >
+        Cancelar
+      </button>
+
+      <button
+        class="botao-salvar"
+        id="btnSalvarMetaMensal"
+        onclick="salvarMetaMensalPrometida()"
+      >
+        Salvar Meta
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+    <script src="script.js"></script>
+  </body>
+</html>

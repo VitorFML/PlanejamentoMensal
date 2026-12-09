@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Produtividade Diária</title>
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1 id="mes">JANEIRO 2026</h1>
+        <img src="./Jabil.png" alt="">
+        <div class="total">
+            <span>Total</span>
+            <strong id="totalGeral">0 / 0</strong>
+
+            <h2 id="textoPadrao">
+              Esperado: <span id="totalPercentualEsperado">test</span>
+            </h2>
+
+            <h2 id="textoPadrao">
+              Atual:<span id="totalPercentual">test</span>
+            </h2>
+
+
+        </div>
+    </div>
+
+    <div class="calendar" id="calendar">
+    </div>
+    <div class="horaDeAtualizacao">
+        <h2 id="ultimaAtualizacao">Ultima Atualização:</h2>
+    </div>
+</div>
+
+<div id="modalEdicao" class="modal-oculto">
+    <div class="modal-conteudo">
+        <div class="modal-cabecalho">
+            <h2 id="tituloModalDia">Editar Dia</h2>
+            <span class="botao-fechar" onclick="fecharModal()">&times;</span>
+        </div>
+
+        <input type="hidden" id="diaEditadoAtual">
+
+        <div class="grupo-input">
+            <label for="inputPlano">Plano Esperado (Meta):</label>
+            <input type="number" id="inputPlano" min="0" placeholder="Ex: 100">
+        </div>
+
+        <div class="sessao-modelos">
+            <h3>Modelos Produzidos</h3>
+            <div id="containerModelos">
+                </div>
+            
+            <button class="botao-adicionar" onclick="adicionarLinhaModelo()">
+                + Adicionar Modelo
+            </button>
+        </div>
+
+        <div class="modal-rodape">
+            <button class="botao-cancelar" onclick="fecharModal()">Cancelar</button>
+            <button class="botao-salvar" onclick="salvarDadosModal()">Salvar Alterações</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

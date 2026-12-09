@@ -1,0 +1,920 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    position: relative;
+
+    margin: 0;
+    background: #F4F6F8;
+    margin-left: 70px; /* Dá espaço para a mini barra existir sem cobrir o calendário */
+    transition: margin-left 0.3s ease;
+}
+
+body.menu-aberto {
+    margin-left: 260px; /* Empurra o site mais pro lado quando o menu abre */
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #003865;
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+#modeloMotoProd{
+    font-size: 8px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+.header img {
+    width: 220px;
+    height: 35px;
+}
+
+.modelo {
+    padding-top: 2px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding-left: 5px;
+    padding-right: 5px;
+    min-height: 15px; 
+}
+
+.detalhes-producao {
+    font-size: 7px;
+    color: #555;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    min-height: 25px;
+    align-items: flex-end;
+    padding-bottom: 1px;
+}
+.totais-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 50px;
+}
+
+.total {
+    text-align: right;
+}
+
+.total span {
+    font-size: 20px;
+    opacity: 0.9;
+    display: block;
+    font-size: 15px;
+    color: #ffffff;
+}
+
+.total #totalGeral,
+.total #totalGeralPrometido {
+    display: block;
+    font-size: 30px;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+.total #totalPercentual,
+.total #totalPercentualPrometido {
+    margin: 0;
+    display: block;
+    font-size: 20px;
+    color: #ffffff;
+}
+
+.total #valorBacklog,
+.total #valorBacklogPrometido {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#ultimaAtualizacao{
+    font-size: 10px;
+}
+
+.total #totalPercentualEsperado,
+.total #totalPercentualEsperadoPrometido {
+    margin: 0;
+    display: block;
+    font-size: 20px;
+    color: #ffffff;
+}
+
+.textoPadrao{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 20px;
+}
+
+.total #totalEsperado {
+    margin: 0;
+    display: block;
+    font-size: 20px;
+    color: #ffffff;
+}
+
+.calendar {
+    margin-top: 15px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+}
+
+.day {
+    position: relative;
+    background: white;
+    border-radius: 10px;
+    padding: 8px 8px 2px 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.day-number {
+    font-weight: bold;
+    color: #003A8F;
+    font-size: 16px;
+}
+
+.prod {
+    margin-top: 10px;
+    background: #E9F1FB;
+    border-radius: 6px;
+    padding: 6px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.prod strong {
+    color: #005EB8;
+}
+
+/* --- ESTILOS DO MODAL --- */
+.modal-oculto {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); 
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-oculto.mostrar {
+    display: flex;
+}
+
+.modal-conteudo {
+    background-color: #fefefe;
+    padding: 20px 30px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 620px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    font-family: Arial, sans-serif;
+}
+
+.modal-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #0990CF;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.modal-cabecalho h2 {
+    margin: 0;
+    color: #333;
+    font-size: 1.5em;
+}
+
+.botao-fechar {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botao-fechar:hover {
+    color: #CB333B;
+}
+
+.grupo-input {
+    margin-bottom: 15px;
+}
+
+.grupo-input label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+.grupo-input input {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+.sessao-modelos {
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    border: 1px solid #eee;
+}
+
+.sessao-modelos h3 {
+    margin-top: 0;
+    font-size: 1.1em;
+    color: #444;
+}
+
+.linha-modelo {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: center;
+}
+
+.cabecalho-modelos {
+    display: grid;
+    grid-template-columns: 2.2fr 1fr 1fr 28px;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 7px;
+    padding: 0 2px;
+    color: #666;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.resumo-modal {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #e2e2e2;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.resumo-modal > div {
+    background: #ffffff;
+    border: 1px solid #e4e8ec;
+    border-radius: 6px;
+    padding: 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.resumo-modal span {
+    color: #666;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.resumo-modal strong {
+    color: #003865;
+    font-size: 20px;
+}
+
+.aviso-plano-antigo {
+    background: #fff8e1;
+    border-left: 4px solid #f5b041;
+    color: #6d5300;
+    padding: 9px 10px;
+    margin: -2px 0 12px 0;
+    border-radius: 4px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+@media (max-width: 650px) {
+    .modal-conteudo {
+        padding: 18px;
+    }
+
+    .linha-modelo {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .input-nome-modelo {
+        grid-column: 1 / -1;
+    }
+
+    .botao-remover-modelo {
+        justify-self: end;
+    }
+
+    .cabecalho-modelos {
+        display: none;
+    }
+
+    .resumo-modal {
+        grid-template-columns: 1fr;
+    }
+}
+
+.input-nome-modelo,
+.input-meta-modelo,
+.input-produzido-modelo {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.95em;
+    background: white;
+}
+
+.input-nome-modelo {
+    flex: 2.2;
+}
+
+.input-meta-modelo,
+.input-produzido-modelo {
+    flex: 1;
+}
+
+.botao-remover-modelo {
+    background: none;
+    border: none;
+    color: #CB333B;
+    font-size: 1.2em;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.botao-adicionar {
+    background-color: #f0f0f0;
+    color: #333;
+    border: 1px dashed #999;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+}
+
+.botao-adicionar:hover {
+    background-color: #e0e0e0;
+}
+
+.modal-rodape {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 10px;
+}
+
+.botao-cancelar, .botao-salvar {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1em;
+}
+
+.botao-cancelar {
+    background-color: #ccc;
+    color: #333;
+}
+
+.botao-salvar {
+    background-color: #0990CF;
+    color: white;
+}
+
+.botao-salvar:hover {
+    background-color: #0776a8;
+}
+
+/* ======================================================== */
+/* --- NOVA SIDEBAR (ESTILO GEMINI/GOOGLE) --- */
+/* ======================================================== */
+
+.sidebar {
+    height: 100vh;
+    width: 70px; /* Começa recolhida */
+    position: fixed;
+    z-index: 2000;
+    top: 0;
+    left: 0;
+    background-color: #002b49; 
+    overflow-x: hidden;
+    transition: width 0.3s ease; 
+    padding-top: 15px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar.expandida {
+    width: 260px; 
+}
+
+/* --- CABEÇALHO DO MENU --- */
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Alinha sempre pela esquerda */
+    height: 60px;
+    padding: 0 13px; 
+    margin-bottom: 15px;
+}
+
+.btn-toggle {
+    text-decoration: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+
+.btn-toggle:hover {
+    background-color: rgba(255,255,255,0.1); 
+}
+
+.sidebar-title {
+    color: white;
+    font-size: 20px;
+    font-weight: 500;
+    margin-left: 10px; 
+    display: none; 
+    white-space: nowrap;
+}
+
+.sidebar.expandida .sidebar-title {
+    display: block;
+    animation: fadeTexto 0.3s ease-in-out;
+}
+
+@keyframes fadeTexto {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Ajuste global para a fonte dos ícones */
+.material-symbols-outlined {
+    font-size: 26px;
+}
+
+/* --- LINKS DO MENU (PÍLULAS E ESTADO ATIVO) --- */
+.sidebar a.menu-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    margin: 4px 12px; 
+    border-radius: 50px; 
+    text-decoration: none;
+    color: #e3e3e3;
+    transition: 0.2s;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.sidebar a.menu-link:hover {
+    background-color: rgba(255,255,255,0.08); 
+}
+
+
+.sidebar a.menu-link.ativo {
+    background-color: #07567a; 
+    color: white;
+    font-weight: bold;
+}
+
+/* Alinhamento dos Ícones e Texto */
+.sidebar .icone {
+    min-width: 32px; 
+    text-align: left;
+    margin-right: 12px;
+    font-size: 24px;
+}
+
+.sidebar .texto-menu {
+    font-size: 16px;
+    opacity: 0; 
+    transition: opacity 0.3s ease;
+}
+
+.sidebar.expandida .texto-menu {
+    opacity: 1; 
+}
+
+/* Quando o menu encolher, centraliza só o ícone */
+.sidebar:not(.expandida) a.menu-link {
+    justify-content: center;
+    padding: 12px 0;
+}
+
+.sidebar:not(.expandida) .icone {
+    margin-right: 0;
+    text-align: center;
+}
+
+.sidebar:not(.expandida) .texto-menu {
+    display: none; 
+}
+
+/* ======================================================== */
+/* --- ESTILOS DO DASHBOARD INTERATIVO (TELA 2) --- */
+/* ======================================================== */
+
+#telaModelos {
+    display: flex;
+    flex-direction: column;
+    padding: 15px 20px;
+    box-sizing: border-box;
+}
+
+.kpi-container {
+    display: flex; gap: 15px; margin-bottom: 15px;
+}
+.kpi-card {
+    flex: 1; background: white; padding: 15px 20px; border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-left: 5px solid #003865;
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+.kpi-info {
+    display: flex; flex-direction: column; justify-content: center;
+}
+
+.kpi-titulo { font-size: 14px; color: #666; font-weight: bold; margin-bottom: 5px; }
+.kpi-valor { font-size: 24px; color: #003865; }
+
+.kpi-icone-bg {
+    background-color: rgba(9, 144, 207, 0.1); /* Um azul super clarinho e transparente */
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0; /* Impede o círculo de ser amassado */
+}
+
+.kpi-icone-bg .material-symbols-outlined {
+    color: #0990CF; /* O azul vibrante da Jabil no ícone */
+    font-size: 28px;
+}
+
+/* --- A METADE DE CIMA (LISTA E PIZZA) --- */
+.bi-layout-middle {
+    display: flex; 
+    gap: 15px; 
+    margin-bottom: 15px;
+}
+
+.bi-lista-modelos {
+    flex: 2; 
+    background: white; padding: 15px; border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
+    display: flex; flex-direction: column;
+}
+
+/* O botão de "Todos" como uma barra grande em cima */
+.btn-todos {
+    margin-bottom: 15px;
+    background-color: #f4f6f8;
+    border-radius: 6px;
+    padding: 10px 15px;
+}
+
+/* A grade agora afeta apenas os modelos soltos */
+#gridDosModelos {
+    display: grid;
+    grid-template-rows: repeat(5, auto); 
+    grid-auto-flow: column; 
+    gap: 5px 15px; 
+    overflow-x: auto; 
+    padding-bottom: 5px;
+}
+
+/* O SEGREDO DAS COLUNAS: A lista quebra pro lado depois de 5 itens */
+#listaFiltroModelos {
+    display: grid;
+    grid-template-rows: repeat(5, auto); 
+    grid-auto-flow: column; 
+    gap: 5px 15px; 
+    overflow-x: auto; 
+}
+
+/* Os botões de Filtro (Menores para caberem 5 perfeitamente) */
+.item-filtro {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 8px; border-bottom: 1px solid #f0f0f0; cursor: pointer;
+    border-left: 4px solid transparent; transition: 0.2s; 
+    font-size: 13px; 
+    white-space: nowrap; 
+}
+.item-filtro:hover { background-color: #f4f7f6; }
+.item-filtro.ativo { background-color: #e9f1fb; border-left: 4px solid #0990CF; font-weight: bold; }
+
+/* --- GRÁFICO DE PIZZA (AGORA PEQUENO) --- */
+.bi-grafico-pizza {
+    flex: 1.5; 
+    background: white; padding: 15px; border-radius: 8px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
+    position: relative; 
+    display: flex; justify-content: center; align-items: center;
+    max-width: 450px; 
+}
+
+/* ======================================================== */
+/* --- CONTROLE MANUAL DO GRÁFICO DE LINHA ---  */
+/* ======================================================== */
+.bi-layout-bottom {
+    /* 🔴 MUDE ESSE NÚMERO ABAIXO AMANHÃ (Ex: 220px, 280px, 350px) 🔴 */
+    height: 250px; 
+    
+    background: white; padding: 15px; border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    display: flex; flex-direction: column;
+}
+
+.bi-layout-bottom .canvas-container {
+    flex: 1;
+    position: relative; 
+}
+
+/* --- RESUMO DE DIAS (TAGS) --- */
+.resumo-dias-mes {
+    display: flex; 
+    gap: 12px; 
+    margin-top: 15px; 
+    margin-bottom: -5px;
+    justify-content: flex-end; /* Alinha à direita, acima do calendário */
+}
+
+.tag-dia {
+    padding: 6px 14px; 
+    border-radius: 20px; 
+    font-size: 13px; 
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.tag-dia.util { background: #E9F1FB; color: #005EB8; }
+.tag-dia.sabado { background: #fef5e7; color: #d35400; }
+.tag-dia.feriado { background: #f5eef8; color: #8E44AD; }
+
+/* Estilo do Checkbox no Modal */
+.grupo-feriado label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #555;
+    cursor: pointer;
+    background: #f9f9f9;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #eee;
+}
+
+.grupo-feriado input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+/* 🔥 A COR DA BORDA DO CARTÃO NO CALENDÁRIO 🔥 */
+.borda-feriado {
+    border-left-color: #8E44AD !important; 
+    background-color: #faf7fc !important; /* Fundo levemente roxo para destacar */
+}
+.grupo-replanejamento label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #555;
+    cursor: pointer;
+    background: #f9f9f9;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #eee;
+}
+
+.grupo-replanejamento input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+/* ======================================== */
+/* INDICADOR DE DIA REPLANEJADO */
+/* ======================================== */
+
+.indicador-replanejado {
+    position: absolute;
+
+    top: 6px;
+    right: 7px;
+
+    padding: 2px 5px;
+
+    border-radius: 4px;
+
+    background-color: #E9F1FB;
+    color: #005EB8;
+
+    font-size: 9px;
+    font-weight: bold;
+
+    line-height: 1.2;
+}
+
+.ocultar-total-real {
+    visibility: hidden;
+}
+/* Abas de planejamento diário e master */
+.abas-plano {display:flex; gap:8px; margin:5px 0 12px; border-bottom:2px solid #e6e9ec;}
+.aba-plano {border:0; background:#edf2f6; color:#003865; padding:10px 16px; border-radius:7px 7px 0 0; cursor:pointer; font-weight:700;}
+.aba-plano.ativa {background:#0990CF; color:white;}
+.master-aviso {font-size:12px; color:#576879; margin:0 0 12px;}
+#containerModelosMaster .input-produzido-modelo {background:#edf0f3; color:#606975; cursor:not-allowed;}
+#modalEdicao .modal-conteudo {max-height:94vh; overflow-y:auto;}
+
+/* Ação administrativa de cópia das metas do mês */
+
+.btn-migrar-master { display:inline-flex; align-items:center; gap:8px; padding:10px 16px; background:#003865; color:white; border:0; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; }
+.btn-migrar-master:hover { background:#075b96; }
+.btn-migrar-master .material-symbols-outlined { font-size:20px; }
+.modal-migracao-master { max-width:610px; line-height:1.5; }
+.modal-migracao-master p { margin:12px 0; }
+.modal-migracao-master label { display:block; margin:18px 0 8px; }
+#inputConfirmarMigracaoMaster { width:100%; padding:12px; border:1px solid #abb5c0; border-radius:6px; font-size:16px; }
+#btnExecutarMigracaoMaster:disabled { opacity:.5; cursor:not-allowed; }
+#statusMigracaoMaster { min-height:22px; font-size:13px; color:#a32832; }
+@media (max-width:650px) {  }
+
+/* POSICAO DO BOTAO: acompanha a area do conteudo, sem position:fixed */
+.barra-migracao-master {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    z-index: 5;
+    display: flex;
+    justify-content: flex-end;
+    max-width: calc(100% - 32px);
+}
+.btn-migrar-master {
+    white-space: nowrap;
+}
+/* Em telas menores, reservar linha acima do cabecalho sem sobrepor indicadores */
+@media (max-width: 1480px) {
+    .barra-migracao-master {
+        position: static;
+        padding: 12px 20px 0;
+        margin-bottom: -8px;
+    }
+}
+@media (max-width: 650px) {
+    .barra-migracao-master {justify-content: center; padding: 12px 8px 0;}
+    .btn-migrar-master {white-space: normal; text-align: center;}
+}
+
+/* ================== RESUMO DE MODELOS / VISÕES DIA x MODELO ================== */
+#listaFiltroModelos { display: flex; flex-direction: column; gap: 0; overflow: visible; min-width: 0; }
+#gridDosModelos { display: flex; flex-direction: column; gap: 2px; overflow: visible; min-width: 0; }
+.cabecalho-resumo-modelos, #listaFiltroModelos .item-filtro {
+  display: grid; grid-template-columns: minmax(95px, 1fr) 66px 66px 67px;
+  align-items: center; gap: 5px; min-width: 0;
+}
+.cabecalho-resumo-modelos { padding: 7px 6px; color: #687584; border-bottom: 2px solid #e8edf3; font-size: 10px; font-weight: bold; }
+#listaFiltroModelos .item-filtro { padding: 7px 6px; font-size: 11px; white-space: normal; }
+#listaFiltroModelos .btn-todos { margin: 5px 0 8px; }
+.col-modelo { min-width: 0; display: flex; align-items: center; gap: 5px; overflow-wrap: anywhere; }
+.marcador-modelo { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; }
+.col-valor, .col-dif { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.col-dif.positivo { color: #16803a; }
+.col-dif.negativo { color: #cb333b; }
+.col-dif.neutro { color: #64748b; }
+.bi-layout-mapa { height: auto; min-height: 0; margin-top: 15px; }
+.titulo-grade-modelos { margin: 0 0 8px; color: #003865; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px; font-size: 17px; }
+.subtitulo-grade-modelos { color: #617184; font-size: 12px; margin: 0 0 12px; }
+.grade-modelos-dia { width: 100%; max-height: 550px; overflow: auto; border-radius: 6px; }
+.tabela-modelos-dia { border-collapse: separate; border-spacing: 0; min-width: 100%; width: max-content; font-size: 11px; }
+.tabela-modelos-dia th, .tabela-modelos-dia td { border-right: 1px solid #dfe5ea; border-bottom: 1px solid #dfe5ea; padding: 7px 6px; text-align: center; min-width: 40px; height: 35px; }
+.tabela-modelos-dia thead th { position: sticky; top: 0; background: #f4f8fc; z-index: 3; color: #003865; white-space: nowrap; }
+.tabela-modelos-dia .modelo-fixo { position: sticky; left: 0; z-index: 2; min-width: 140px; max-width: 180px; text-align: left; white-space: nowrap; background: #fff; color: #003865; }
+.tabela-modelos-dia thead .modelo-fixo { z-index: 4; background: #f4f8fc; }
+.tabela-modelos-dia .modelo-fixo .marcador-modelo { display: inline-block; vertical-align: middle; margin-right: 6px; }
+.tabela-modelos-dia .celula-vazia { background: #fafbfc; }
+.tabela-modelos-dia .celula-ativa { font-weight: 700; font-variant-numeric: tabular-nums; }
+.grade-sem-dados { padding: 20px; text-align: center; color: #64748b; }
+@media (max-width: 750px) { .bi-layout-middle { flex-wrap: wrap; } .bi-grafico-pizza { max-width: 100%; min-height: 270px; } }
+
+/* Domingos ficam visíveis para preservar o calendário completo, mas não entram nos indicadores originais. */
+.tabela-modelos-dia td.coluna-domingo, .tabela-modelos-dia th.coluna-domingo {background:#f0f1f3!important;color:#a0a5aa!important;}
+
+/* ================== CALENDÁRIO HISTÓRICO ================== */
+.tela-historico { height: 100vh; }
+.frame-historico { display: block; width: 100%; height: 100%; border: 0; }
+
+/* Dentro do iframe histórico: sem sidebar própria (a da página principal permanece) */
+body.modo-historico { margin-left: 0; }
+body.modo-historico .sidebar,
+body.modo-historico .barra-migracao-master { display: none; }
+body.modo-historico .header { box-shadow: inset 0 -5px 0 #F5B041; }
+
+.barra-historico {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;
+    background: #ffffff; border: 1px solid #e3e8ee; border-left: 6px solid #F5B041;
+    border-radius: 10px; padding: 12px 16px; margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0, 56, 101, 0.08);
+}
+.barra-historico[hidden] { display: none; }
+.barra-historico-titulo { display: flex; align-items: center; gap: 10px; color: #003865; min-width: 0; }
+.barra-historico-titulo .material-symbols-outlined { font-size: 30px; color: #C26B14; }
+.barra-historico-titulo div { display: flex; flex-direction: column; min-width: 0; }
+.barra-historico-titulo span#historicoArquivo { font-size: 12px; color: #687584; overflow-wrap: anywhere; }
+.barra-historico-filtros { display: flex; gap: 10px; flex-wrap: wrap; }
+.barra-historico-filtros label { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: bold; color: #003865; }
+.barra-historico-filtros select { padding: 7px 10px; border: 1px solid #c9d3de; border-radius: 6px; font-size: 14px; color: #003865; background: #fff; }
+.abas-historico { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.abas-historico .aba-plano { width: auto; border-radius: 7px; }
+.historico-status { flex-basis: 100%; margin: 0; padding: 8px 10px; border-radius: 6px; font-size: 13px; font-weight: bold; }
+.historico-status:empty { display: none; }
+.historico-status.info { background: #eef4fa; color: #003865; }
+.historico-status.edicao { background: #fff4e0; color: #8a4b0b; }
+.historico-status.leitura { background: #eef0f3; color: #4a5562; }
+.historico-status.erro { background: #fdecec; color: #CB333B; }
+
+/* Período histórico somente leitura: modais apenas para consulta */
+body.historico-somente-leitura .btn-migrar-historico,
+body.historico-somente-leitura #modalEdicao .botao-salvar,
+body.historico-somente-leitura #modalEdicao .botao-adicionar,
+body.historico-somente-leitura #modalEdicao .botao-remover-modelo,
+body.historico-somente-leitura #btnSalvarMetaMensal { display: none; }
+
+@media (max-width: 650px) {
+    .abas-historico { margin-left: 0; width: 100%; }
+    .barra-historico-filtros { width: 100%; }
+}
+
+/* ================== PLANO MASTER: LINHA DO TEMPO POR MODELO ================== */
+.linha-tempo-modelos { display: grid; grid-auto-rows: 38px; width: 100%; font-size: 12px; position: relative; }
+.lt-cabecalho { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: center; height: 32px; background: #f4f7fa; color: #003865; font-weight: bold; font-size: 11px; border-bottom: 1px solid #e2e8ef; }
+.lt-cabecalho { overflow: hidden; font-size: clamp(8px, 0.85vw, 11px); }
+.lt-cabecalho.lt-domingo { color: #a9b3bd; }
+.lt-modelo { grid-column: 1; display: flex; align-items: center; padding: 0 10px; color: #003865; font-weight: 600; white-space: nowrap; position: sticky; left: 0; z-index: 1; background: #fff; border-bottom: 1px solid #eef2f6; }
+.lt-cabecalho.lt-modelo { z-index: 3; justify-content: flex-start; background: #f4f7fa; }
+.lt-trilho { border-bottom: 1px solid #eef2f6; }
+.lt-barra { position: relative; align-self: stretch; cursor: default; }
+.lt-barra > span { position: absolute; top: 50%; height: 4px; margin-top: -2px; left: calc(50% / var(--lt-span, 1)); right: calc(50% / var(--lt-span, 1)); background: #0990CF; border-radius: 2px; }
+.lt-barra > span::before, .lt-barra > span::after { content: ''; position: absolute; top: 50%; width: 10px; height: 10px; border: 3px solid #0990CF; border-radius: 50%; background: #fff; transform: translate(-50%, -50%); }
+.lt-barra > span::before { left: 0; }
+.lt-barra > span::after { left: 100%; }
+.lt-barra.lt-unico > span::after { display: none; }
+.lt-barra:hover > span::before, .lt-barra:hover > span::after { background: #0990CF; }
+/* Linha do tempo cabe na tela: sem barras de rolagem */
+.grade-modelos-dia:has(.linha-tempo-modelos) { max-height: none; overflow: visible; }
+.lt-cabecalho, .lt-modelo { position: static; }
+@media (max-width: 900px) { .linha-tempo-modelos { font-size: 10px; } .lt-cabecalho { font-size: 9px; } }

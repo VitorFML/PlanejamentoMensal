@@ -1,0 +1,579 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #F4F6F8;
+    margin-left: 70px; /* Dá espaço para a mini barra existir sem cobrir o calendário */
+    transition: margin-left 0.3s ease;
+}
+
+body.menu-aberto {
+    margin-left: 260px; /* Empurra o site mais pro lado quando o menu abre */
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #003865;
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+#modeloMotoProd{
+    font-size: 8px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+.header img {
+    width: 220px;
+    height: 35px;
+}
+
+.modelo {
+    padding-top: 2px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding-left: 5px;
+    padding-right: 5px;
+    min-height: 15px; 
+}
+
+.detalhes-producao {
+    font-size: 7px;
+    color: #555;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    min-height: 25px;
+    align-items: flex-end;
+    padding-bottom: 1px;
+}
+
+.total {
+    text-align: right;
+}
+
+.total span {
+    font-size: 20px;
+    opacity: 0.9;
+    display: block;
+    font-size: 15px;
+    color: #ffffff;
+}
+
+.total #totalGeral {
+    display: block;
+    font-size: 30px;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+.total #totalPercentual {
+    margin: 0;
+    display: block;
+    font-size: 20px;
+    color: #ffffff;
+}
+
+.total #valorBacklog {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#ultimaAtualizacao{
+    font-size: 10px;
+}
+
+.total #totalPercentualEsperado{
+    margin: 0;
+    display: block;
+    font-size: 20px;
+    color: #ffffff;
+}
+
+#textoPadrao{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 20px;
+}
+
+.total #totalEsperado {
+    margin: 0;
+    display: block;
+    font-size: 20px;
+    color: #ffffff;
+}
+
+.calendar {
+    margin-top: 15px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+}
+
+.day {
+    background: white;
+    border-radius: 10px;
+    padding: 8px 8px 2px 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.day-number {
+    font-weight: bold;
+    color: #003A8F;
+    font-size: 16px;
+}
+
+.prod {
+    margin-top: 10px;
+    background: #E9F1FB;
+    border-radius: 6px;
+    padding: 6px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.prod strong {
+    color: #005EB8;
+}
+
+/* --- ESTILOS DO MODAL --- */
+.modal-oculto {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); 
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-oculto.mostrar {
+    display: flex;
+}
+
+.modal-conteudo {
+    background-color: #fefefe;
+    padding: 20px 30px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    font-family: Arial, sans-serif;
+}
+
+.modal-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #0990CF;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.modal-cabecalho h2 {
+    margin: 0;
+    color: #333;
+    font-size: 1.5em;
+}
+
+.botao-fechar {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botao-fechar:hover {
+    color: #CB333B;
+}
+
+.grupo-input {
+    margin-bottom: 15px;
+}
+
+.grupo-input label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+.grupo-input input {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+.sessao-modelos {
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    border: 1px solid #eee;
+}
+
+.sessao-modelos h3 {
+    margin-top: 0;
+    font-size: 1.1em;
+    color: #444;
+}
+
+.linha-modelo {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: center;
+}
+
+.input-nome-modelo,
+.input-qtd-modelo {
+    width: 100%; 
+    min-width: 0; 
+    box-sizing: border-box; 
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+.input-nome-modelo { flex: 2; }
+.input-qtd-modelo { flex: 1; }
+
+.botao-remover-modelo {
+    background: none;
+    border: none;
+    color: #CB333B;
+    font-size: 1.2em;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.botao-adicionar {
+    background-color: #f0f0f0;
+    color: #333;
+    border: 1px dashed #999;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+}
+
+.botao-adicionar:hover {
+    background-color: #e0e0e0;
+}
+
+.modal-rodape {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.botao-cancelar, .botao-salvar {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1em;
+}
+
+.botao-cancelar {
+    background-color: #ccc;
+    color: #333;
+}
+
+.botao-salvar {
+    background-color: #0990CF;
+    color: white;
+}
+
+.botao-salvar:hover {
+    background-color: #0776a8;
+}
+
+/* ======================================================== */
+/* --- NOVA SIDEBAR (ESTILO GEMINI/GOOGLE) --- */
+/* ======================================================== */
+
+.sidebar {
+    height: 100vh;
+    width: 70px; /* Começa recolhida */
+    position: fixed;
+    z-index: 2000;
+    top: 0;
+    left: 0;
+    background-color: #002b49; 
+    overflow-x: hidden;
+    transition: width 0.3s ease; 
+    padding-top: 15px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar.expandida {
+    width: 260px; 
+}
+
+/* --- CABEÇALHO DO MENU --- */
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Alinha sempre pela esquerda */
+    height: 60px;
+    padding: 0 13px; 
+    margin-bottom: 15px;
+}
+
+.btn-toggle {
+    text-decoration: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+
+.btn-toggle:hover {
+    background-color: rgba(255,255,255,0.1); 
+}
+
+.sidebar-title {
+    color: white;
+    font-size: 20px;
+    font-weight: 500;
+    margin-left: 10px; 
+    display: none; 
+    white-space: nowrap;
+}
+
+.sidebar.expandida .sidebar-title {
+    display: block;
+    animation: fadeTexto 0.3s ease-in-out;
+}
+
+@keyframes fadeTexto {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Ajuste global para a fonte dos ícones */
+.material-symbols-outlined {
+    font-size: 26px;
+}
+
+/* --- LINKS DO MENU (PÍLULAS E ESTADO ATIVO) --- */
+.sidebar a.menu-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    margin: 4px 12px; 
+    border-radius: 50px; 
+    text-decoration: none;
+    color: #e3e3e3;
+    transition: 0.2s;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.sidebar a.menu-link:hover {
+    background-color: rgba(255,255,255,0.08); 
+}
+
+
+.sidebar a.menu-link.ativo {
+    background-color: #07567a; 
+    color: white;
+    font-weight: bold;
+}
+
+/* Alinhamento dos Ícones e Texto */
+.sidebar .icone {
+    min-width: 32px; 
+    text-align: left;
+    margin-right: 12px;
+    font-size: 24px;
+}
+
+.sidebar .texto-menu {
+    font-size: 16px;
+    opacity: 0; 
+    transition: opacity 0.3s ease;
+}
+
+.sidebar.expandida .texto-menu {
+    opacity: 1; 
+}
+
+/* Quando o menu encolher, centraliza só o ícone */
+.sidebar:not(.expandida) a.menu-link {
+    justify-content: center;
+    padding: 12px 0;
+}
+
+.sidebar:not(.expandida) .icone {
+    margin-right: 0;
+    text-align: center;
+}
+
+.sidebar:not(.expandida) .texto-menu {
+    display: none; 
+}
+
+/* ======================================================== */
+/* --- ESTILOS DO DASHBOARD INTERATIVO (TELA 2) --- */
+/* ======================================================== */
+
+#telaModelos {
+    display: flex;
+    flex-direction: column;
+    padding: 15px 20px;
+    box-sizing: border-box;
+}
+
+.kpi-container {
+    display: flex; gap: 15px; margin-bottom: 15px;
+}
+.kpi-card {
+    flex: 1; background: white; padding: 15px 20px; border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-left: 5px solid #003865;
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+.kpi-info {
+    display: flex; flex-direction: column; justify-content: center;
+}
+
+.kpi-titulo { font-size: 14px; color: #666; font-weight: bold; margin-bottom: 5px; }
+.kpi-valor { font-size: 24px; color: #003865; }
+
+.kpi-icone-bg {
+    background-color: rgba(9, 144, 207, 0.1); /* Um azul super clarinho e transparente */
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0; /* Impede o círculo de ser amassado */
+}
+
+.kpi-icone-bg .material-symbols-outlined {
+    color: #0990CF; /* O azul vibrante da Jabil no ícone */
+    font-size: 28px;
+}
+
+/* --- A METADE DE CIMA (LISTA E PIZZA) --- */
+.bi-layout-middle {
+    display: flex; 
+    gap: 15px; 
+    margin-bottom: 15px;
+}
+
+.bi-lista-modelos {
+    flex: 2; 
+    background: white; padding: 15px; border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
+    display: flex; flex-direction: column;
+}
+
+/* O botão de "Todos" como uma barra grande em cima */
+.btn-todos {
+    margin-bottom: 15px;
+    background-color: #f4f6f8;
+    border-radius: 6px;
+    padding: 10px 15px;
+}
+
+/* A grade agora afeta apenas os modelos soltos */
+#gridDosModelos {
+    display: grid;
+    grid-template-rows: repeat(5, auto); 
+    grid-auto-flow: column; 
+    gap: 5px 15px; 
+    overflow-x: auto; 
+    padding-bottom: 5px;
+}
+
+/* O SEGREDO DAS COLUNAS: A lista quebra pro lado depois de 5 itens */
+#listaFiltroModelos {
+    display: grid;
+    grid-template-rows: repeat(5, auto); 
+    grid-auto-flow: column; 
+    gap: 5px 15px; 
+    overflow-x: auto; 
+}
+
+/* Os botões de Filtro (Menores para caberem 5 perfeitamente) */
+.item-filtro {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 8px; border-bottom: 1px solid #f0f0f0; cursor: pointer;
+    border-left: 4px solid transparent; transition: 0.2s; 
+    font-size: 13px; 
+    white-space: nowrap; 
+}
+.item-filtro:hover { background-color: #f4f7f6; }
+.item-filtro.ativo { background-color: #e9f1fb; border-left: 4px solid #0990CF; font-weight: bold; }
+
+/* --- GRÁFICO DE PIZZA (AGORA PEQUENO) --- */
+.bi-grafico-pizza {
+    flex: 1.5; 
+    background: white; padding: 15px; border-radius: 8px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
+    position: relative; 
+    display: flex; justify-content: center; align-items: center;
+    max-width: 450px; 
+}
+
+/* ======================================================== */
+/* --- CONTROLE MANUAL DO GRÁFICO DE LINHA ---  */
+/* ======================================================== */
+.bi-layout-bottom {
+    /* 🔴 MUDE ESSE NÚMERO ABAIXO AMANHÃ (Ex: 220px, 280px, 350px) 🔴 */
+    height: 250px; 
+    
+    background: white; padding: 15px; border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    display: flex; flex-direction: column;
+}
+
+.bi-layout-bottom .canvas-container {
+    flex: 1;
+    position: relative; 
+}

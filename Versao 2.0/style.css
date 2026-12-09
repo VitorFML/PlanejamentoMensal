@@ -1,0 +1,139 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #F4F6F8;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* TOPO */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #003865;
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+#modeloMotoProd{
+    font-size: 10px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+.header img {
+    width: 220px;
+    height: 35px;
+
+}
+
+.modelo{
+        padding-top: 6px;
+        text-align: center;
+}
+
+.total {
+    text-align: right;
+}
+
+.total span {
+    font-size: 20px;
+    opacity: 0.9;
+}
+
+.total span {
+    display: block;
+    font-size: 15px;
+    color: #ffffff;
+}
+
+.total #totalGeral {
+    display: block;
+    font-size: 30px;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+.total #totalPercentual {
+    margin: 0;
+    display: block;
+    font-size: 20px;
+    color: #ffffff;
+
+}
+
+#ultimaAtualizacao{
+    font-size: 10px;
+}
+
+.total #totalPercentualEsperado{
+    margin: 0;
+    display: block;
+    font-size: 20px;
+    color: #ffffff;
+}
+
+#textoPadrao{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 20px;
+}
+
+.total #totalEsperado {
+    margin: 0;
+    display: block;
+    font-size: 20px;
+    color: #ffffff;
+}
+
+/* CALENDÁRIO */
+.calendar {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 15px;
+}
+
+.day {
+    background: white;
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.day-number {
+    font-weight: bold;
+    color: #003A8F;
+    font-size: 16px;
+}
+
+.prod {
+    margin-top: 10px;
+    background: #E9F1FB;
+    border-radius: 6px;
+    padding: 6px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.prod strong {
+    color: #005EB8;
+}
